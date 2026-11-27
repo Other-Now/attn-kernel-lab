@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  push:
+    paths-ignore: ["**.md", "results/**", "docs/**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  # GitHub runners have no GPU: the Triton kernels run in Triton's CPU interpreter against the fp32 reference.
+  triton-interpreter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          pip install triton==3.2.0 "numpy<2" pytest
+      - run: TRITON_INTERPRET=1 pytest -q tests
+
+  # The CUDA source must compile for every architecture it claims, with no register spills in the tiled kernels.
+  nvcc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: nvidia/cuda:12.6.3-devel-ubuntu22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile for sm_61, 75, 80, 89
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          for a in 61 75 80 89; do
+            nvcc -cubin -arch=sm_$a -O3 --use_fast_math -std=c++17 -Xptxas -v -o attn_sm$a.cubin csrc/attn.cu > ptxas_sm$a.txt 2>&1
+            echo "== sm_$a" | tee -a $GITHUB_STEP_SUMMARY
+            awk -f scripts/ptxas_report.awk ptxas_sm$a.txt | tee -a $GITHUB_STEP_SUMMARY
+          done
+          echo '```' >> $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        with: { name: ptxas, path: "ptxas_sm*.txt" }

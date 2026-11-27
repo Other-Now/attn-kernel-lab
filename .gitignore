@@ -1,0 +1,8 @@
+build/
+tmp/
+tools_bin/
+__pycache__/
+.pytest_cache/
+results/nsys/*.nsys-rep
+results/nsys/*.sqlite
+results/nvprof/
