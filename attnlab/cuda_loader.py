@@ -59,11 +59,12 @@ class Module:
     """Kernels of one cubin. Arguments: torch tensors become device pointers, Python ints become int32 and floats
     become float32 (that is all the kernels here take)."""
 
-    def __init__(self, cubin: pathlib.Path):
+    def __init__(self, cubin):
+        """cubin: a path, or the image bytes."""
         torch.cuda.init()
         torch.empty(1, device="cuda")  # make PyTorch's primary context current on this thread
         self.drv = _Driver()
-        self._image = cubin.read_bytes()
+        self._image = cubin if isinstance(cubin, bytes) else cubin.read_bytes()
         self.mod = ctypes.c_void_p()
         self.drv("cuModuleLoadData", ctypes.byref(self.mod), ctypes.c_char_p(self._image))
         self.funcs = {}

@@ -72,3 +72,28 @@ warps to hide latency. See README for what the sweep measured.
 - The SDPA baseline on this card is the memory-efficient (xformers/CUTLASS) backend, because the flash backend needs
   sm_80. Say which one when you quote "% of SDPA".
 - The laptop GPU throttles (it reaches ~90 C). The benchmark interleaves implementations and reports the spread.
+
+## Numbers to know (GTX 1050, interleaved rounds, always say "on a laptop Pascal card, fp32 math")
+
+- CUDA v3 vs PyTorch SDPA (memory-efficient CUTLASS backend): D=64 82–127% (median ~110%), D=128 57–86%.
+- Triton: 28–68% of SDPA; best config ~0.36 TFLOP/s at D=64. Reason: fp32 `tl.dot` lowers to FMAs on Pascal.
+- Max error vs fp32 reference: ≤ 1.35e-3 for every fused kernel.
+- Tile sweep: v1 0.786 → v3 0.865 TFLOP/s (+10%); model predicted +43%; 4 and 2 warps/SM got slower (0.69, 0.28).
+- Parallel softmax (v2): 0.93–1.0× of v1. Not the bottleneck.
+- RMSNorm fused: 96–97 GB/s = 98–99% of device copy, 5.8–6.4× eager.
+- nsys, 16 tokens: eager 9 kernels, 55 µs busy, 274 µs idle between launches; fused 1 kernel, 4.7 µs.
+- Noise control: D=128 v3 and v1 are the same kernel and still differ 0.95–1.43× per shape. Quote medians.
+
+## Likely hard questions
+
+- "Why not tensor cores / fp16?" The card has none and fp16 math is 1/64 rate. Say you know the sm_80 path (mma /
+  `tl.dot` on fp16, `ldmatrix`, cp.async pipelining) but have not measured it.
+- "How did you profile without Nsight Compute?" Model (LDS vs FFMA issue rate), then change only the variable the model
+  names and compare. Be explicit that a counter would have shown it directly (shared-load pipe utilization, stall
+  reasons), and that the latency-bound turn was found by the experiment, not predicted.
+- "Why is Triton slower than your CUDA?" On Pascal, Triton's FMA dot path; you control smem layout and register tiles
+  in CUDA. On Ampere+ the comparison would be very different; do not generalise.
+- "Why does naive PyTorch beat SDPA at D=128 non-causal S=512?" cuBLAS GEMMs on a small S×S that fits; SDPA's
+  memory-efficient kernel is tuned for memory, not this card.
+- "What would you do next?" Run scripts/run_on_gpu.sh on an L4/4090 with ncu; fp16 tensor-core path; paged decode
+  kernel; split-K over KV for decode.

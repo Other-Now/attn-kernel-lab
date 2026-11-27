@@ -12,6 +12,8 @@ import torch
 import triton
 import triton.language as tl
 
+from . import triton_driver
+
 INTERPRET = os.environ.get("TRITON_INTERPRET") == "1"
 
 
@@ -35,8 +37,8 @@ def add_rmsnorm(x, residual, w, eps=1e-6):
     assert x.dtype == residual.dtype == w.dtype == torch.float16 and x.is_contiguous() and residual.is_contiguous()
     h, y = torch.empty_like(x), torch.empty_like(x)
     block = triton.next_power_of_2(N)
-    kw = {} if INTERPRET else {"num_warps": min(16, max(4, block // 512)), "num_stages": 1}
-    _add_rmsnorm[(M,)](x, residual, w, h, y, N, eps, BLOCK=block, **kw)
+    triton_driver.launch(_add_rmsnorm, (M,), (x, residual, w, h, y, N, float(eps)), dict(BLOCK=block),
+                         num_warps=min(16, max(4, block // 512)))
     return y, h
 
 

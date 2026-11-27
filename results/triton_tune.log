@@ -1,0 +1,32 @@
+# NVIDIA GeForce GTX 1050, 607 MHz, 405 MHz, 56, [N/A]
+{'D': 64, 'BM': 32, 'BN': 16, 'num_warps': 2, 'ms': '66.23', 'tflops': '0.259', 'note': ''}
+{'D': 64, 'BM': 32, 'BN': 16, 'num_warps': 4, 'ms': '84.90', 'tflops': '0.202', 'note': ''}
+{'D': 64, 'BM': 32, 'BN': 16, 'num_warps': 8, 'ms': '93.33', 'tflops': '0.184', 'note': ''}
+{'D': 64, 'BM': 32, 'BN': 32, 'num_warps': 2, 'ms': '62.64', 'tflops': '0.274', 'note': ''}
+{'D': 64, 'BM': 32, 'BN': 32, 'num_warps': 4, 'ms': '52.02', 'tflops': '0.330', 'note': ''}
+{'D': 64, 'BM': 32, 'BN': 32, 'num_warps': 8, 'ms': '90.39', 'tflops': '0.190', 'note': ''}
+{'D': 64, 'BM': 64, 'BN': 16, 'num_warps': 2, 'ms': '87.87', 'tflops': '0.196', 'note': ''}
+{'D': 64, 'BM': 64, 'BN': 16, 'num_warps': 4, 'ms': '56.82', 'tflops': '0.302', 'note': ''}
+{'D': 64, 'BM': 64, 'BN': 16, 'num_warps': 8, 'ms': '93.08', 'tflops': '0.185', 'note': ''}
+{'D': 64, 'BM': 64, 'BN': 32, 'num_warps': 2, 'ms': '551.34', 'tflops': '0.031', 'note': ''}
+{'D': 64, 'BM': 64, 'BN': 32, 'num_warps': 4, 'ms': '65.81', 'tflops': '0.261', 'note': ''}
+{'D': 64, 'BM': 64, 'BN': 32, 'num_warps': 8, 'ms': '56.94', 'tflops': '0.302', 'note': ''}
+{'D': 64, 'BM': 64, 'BN': 64, 'num_warps': 2, 'ms': '199.30', 'tflops': '0.086', 'note': ''}
+{'D': 64, 'BM': 64, 'BN': 64, 'num_warps': 4, 'ms': '48.34', 'tflops': '0.355', 'note': ''}
+{'D': 64, 'BM': 64, 'BN': 64, 'num_warps': 8, 'ms': '54.11', 'tflops': '0.318', 'note': ''}
+{'D': 128, 'BM': 32, 'BN': 16, 'num_warps': 2, 'ms': '198.97', 'tflops': '0.173', 'note': ''}
+{'D': 128, 'BM': 32, 'BN': 16, 'num_warps': 4, 'ms': '185.86', 'tflops': '0.185', 'note': ''}
+{'D': 128, 'BM': 32, 'BN': 16, 'num_warps': 8, 'ms': '200.56', 'tflops': '0.171', 'note': ''}
+{'D': 128, 'BM': 32, 'BN': 32, 'num_warps': 2, 'ms': '1575.78', 'tflops': '0.022', 'note': ''}
+{'D': 128, 'BM': 32, 'BN': 32, 'num_warps': 4, 'ms': '167.75', 'tflops': '0.205', 'note': ''}
+{'D': 128, 'BM': 32, 'BN': 32, 'num_warps': 8, 'ms': '193.99', 'tflops': '0.177', 'note': ''}
+{'D': 128, 'BM': 64, 'BN': 16, 'num_warps': 2, 'ms': '1678.81', 'tflops': '0.020', 'note': ''}
+{'D': 128, 'BM': 64, 'BN': 16, 'num_warps': 4, 'ms': '214.22', 'tflops': '0.160', 'note': ''}
+{'D': 128, 'BM': 64, 'BN': 16, 'num_warps': 8, 'ms': '200.99', 'tflops': '0.171', 'note': ''}
+{'D': 128, 'BM': 64, 'BN': 32, 'num_warps': 2, 'ms': '', 'tflops': '', 'note': 'OutOfResources'}
+{'D': 128, 'BM': 64, 'BN': 32, 'num_warps': 4, 'ms': '', 'tflops': '', 'note': 'OutOfResources'}
+{'D': 128, 'BM': 64, 'BN': 32, 'num_warps': 8, 'ms': '', 'tflops': '', 'note': 'OutOfResources'}
+{'D': 128, 'BM': 64, 'BN': 64, 'num_warps': 2, 'ms': '', 'tflops': '', 'note': 'OutOfResources'}
+{'D': 128, 'BM': 64, 'BN': 64, 'num_warps': 4, 'ms': '', 'tflops': '', 'note': 'OutOfResources'}
+{'D': 128, 'BM': 64, 'BN': 64, 'num_warps': 8, 'ms': '', 'tflops': '', 'note': 'OutOfResources'}
+# NVIDIA GeForce GTX 1050, 139 MHz, 405 MHz, 56, [N/A]

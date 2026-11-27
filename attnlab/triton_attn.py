@@ -10,6 +10,8 @@ import torch
 import triton
 import triton.language as tl
 
+from . import triton_driver
+
 INTERPRET = os.environ.get("TRITON_INTERPRET") == "1"
 FP16_DOT = os.environ.get("ATTNLAB_TRITON_FP16_DOT") == "1"
 
@@ -65,7 +67,7 @@ def _fwd(Q, K, V, O, S, scale_log2, D: tl.constexpr, BM: tl.constexpr, BN: tl.co
 
 
 # Tile sizes per head dim, chosen by bench/tune_triton.py on the GTX 1050 (results/triton_tune.csv).
-CONFIGS = {64: dict(BM=64, BN=32, num_warps=4), 128: dict(BM=32, BN=32, num_warps=4)}
+CONFIGS = {64: dict(BM=64, BN=64, num_warps=4), 128: dict(BM=32, BN=32, num_warps=4)}
 
 
 def attention(q, k, v, causal=False, BM=None, BN=None, num_warps=None):
@@ -76,7 +78,6 @@ def attention(q, k, v, causal=False, BM=None, BN=None, num_warps=None):
     assert S % c["BM"] == 0 and c["BM"] % c["BN"] == 0
     o = torch.empty_like(q)
     scale_log2 = 1.0 / math.sqrt(D) * math.log2(math.e)
-    kw = {} if INTERPRET else {"num_warps": c["num_warps"], "num_stages": 1}
-    _fwd[(S // c["BM"], B * H)](q, k, v, o, S, scale_log2, D=D, BM=c["BM"], BN=c["BN"], CAUSAL=causal,
-                                FP16=FP16_DOT, **kw)
+    triton_driver.launch(_fwd, (S // c["BM"], B * H), (q, k, v, o, S, scale_log2),
+                         dict(D=D, BM=c["BM"], BN=c["BN"], CAUSAL=causal, FP16=FP16_DOT), num_warps=c["num_warps"])
     return o
